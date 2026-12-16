@@ -98,7 +98,7 @@ const TEAMS = Object.fromEntries(
 
 // 3. PERSISTENT STATE (Saved per team so Sign Out never wipes progress)
 const STORAGE_KEY = "treasure_hunt_state_v2";
-const API_BASE = "/.netlify/functions/api";
+const API_BASE = "/api";
 
 async function apiRequest(action, options = {}) {
   const response = await fetch(`${API_BASE}/${action}`, {

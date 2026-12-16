@@ -1,4 +1,5 @@
 const STORAGE_KEY = "treasure_hunt_state_v2";
+const API_BASE = "/api";
 const ADMIN_PIN = "7890";
 const TEAM_NAMES = [
   "Santa Will Get Back to You", "The Royndeers", "Project(ed) Winners", "Team Sampath", "Elf-Employed",
@@ -109,7 +110,7 @@ function renderAdmin() {
 }
 
 async function fetchSharedAdminStatus() {
-  const response = await fetch("/.netlify/functions/api/admin/status", {
+  const response = await fetch(`${API_BASE}/admin/status`, {
     headers: { "x-admin-pin": ADMIN_PIN }
   });
   const text = await response.text();
@@ -173,7 +174,7 @@ document.getElementById("sync-data-btn").addEventListener("click", async () => {
   if (!confirm("Sync teams and clue data to Supabase?")) return;
 
   try {
-    const response = await fetch("/.netlify/functions/api/admin/bootstrap", {
+    const response = await fetch(`${API_BASE}/admin/bootstrap`, {
       method: "POST",
       headers: { "x-admin-pin": ADMIN_PIN, "Content-Type": "application/json" }
     });
@@ -202,7 +203,7 @@ document.getElementById("reset-all-btn").addEventListener("click", async () => {
   if (!confirm("Reset progress for every team?")) return;
 
   try {
-    await fetch("/.netlify/functions/api/admin/reset", {
+    await fetch(`${API_BASE}/admin/reset`, {
       method: "POST",
       headers: { "x-admin-pin": ADMIN_PIN, "Content-Type": "application/json" }
     }).then(response => {
