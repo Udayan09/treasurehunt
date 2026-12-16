@@ -174,7 +174,7 @@ document.getElementById("sync-data-btn").addEventListener("click", async () => {
   if (!confirm("Sync teams and clue data to Supabase?")) return;
 
   try {
-    const response = await fetch(`${API_BASE}/admin/bootstrap`, {
+    const response = await fetch("/.netlify/functions/bootstrap", {
       method: "POST",
       headers: { "x-admin-pin": ADMIN_PIN, "Content-Type": "application/json" }
     });
