@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Treasure Hunt</title>
+  <link rel="stylesheet" href="style.css?v=20261216" />
+</head>
+<body>
+  <main class="container">
+    <!-- Screen 1: Team Login -->
+    <section id="screen-login" class="card">
+      <h1>Treasure Hunt</h1>
+      <p class="subtitle">Select your team and enter your PIN to start or resume.</p>
+
+      <label for="team-select">Team</label>
+      <select id="team-select"></select>
+
+      <label for="pin-input">Team PIN</label>
+      <input id="pin-input" type="password" inputmode="numeric" placeholder="Enter 4-digit PIN" />
+
+      <button id="login-btn">Continue</button>
+      <p id="login-error" class="feedback error"></p>
+      <a class="admin-link" href="admin.html">Admin</a>
+    </section>
+
+    <!-- Screen 2: Active Clue & History Viewer -->
+    <section id="screen-hunt" class="card hidden">
+      <div class="header-row">
+        <span id="team-badge" class="badge"></span>
+        <button id="signout-btn" class="link-btn" type="button">Sign Out</button>
+      </div>
+
+      <!-- Clickable Progress Pills -->
+      <div id="stage-pills" class="pills" aria-label="Stage progress"></div>
+      <p id="progress-text" class="progress"></p>
+
+      <h2 id="clue-title"></h2>
+      <p id="clue-body" class="clue-text"></p>
+
+      <!-- Shown when viewing an already solved stage -->
+      <div id="solved-panel" class="solved-box hidden">
+        <span id="solved-banner"></span>
+        <button id="back-to-active-btn" class="secondary" type="button"></button>
+      </div>
+
+      <!-- Shown only on the current unlocked stage -->
+      <div id="code-entry-box" class="entry-box">
+        <label for="code-input">Location Code</label>
+        <input id="code-input" type="text" autocomplete="off" placeholder="Enter code found at location" />
+        <button id="submit-btn" type="button">Unlock Next Stage</button>
+        <p id="code-feedback" class="feedback"></p>
+      </div>
+    </section>
+
+    <!-- Screen 3: Finish -->
+    <section id="screen-finish" class="card hidden">
+      <div class="header-row">
+        <span id="finish-badge" class="badge"></span>
+        <button id="finish-signout-btn" class="link-btn" type="button">Sign Out</button>
+      </div>
+
+      <h1 id="finish-heading">Congratulations!</h1>
+      <p id="finish-position" class="finish-position"></p>
+      <p id="finish-team" class="clue-text"></p>
+      <p id="finish-time" class="subtitle"></p>
+
+      <button id="finish-leaderboard-btn" type="button">View Leaderboard</button>
+      <div id="finish-leaderboard" class="finish-leaderboard hidden">
+        <h2>Leaderboard</h2>
+        <ol id="finish-leaderboard-list" class="leaderboard"></ol>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="app.js?v=20261216"></script>
+</body>
+</html>

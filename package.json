@@ -1,0 +1,8 @@
+{
+  "name": "treasure-hunt-netlify",
+  "private": true,
+  "scripts": {
+    "dev": "npx netlify dev",
+    "check": "node --check netlify/functions/api.js"
+  }
+}

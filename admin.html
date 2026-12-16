@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Treasure Hunt Admin</title>
+  <link rel="stylesheet" href="style.css?v=20261216" />
+</head>
+<body>
+  <main class="container admin-container">
+    <section id="admin-login" class="card">
+      <h1>Admin</h1>
+      <label for="admin-pin-input">Admin PIN</label>
+      <input id="admin-pin-input" type="password" inputmode="numeric" placeholder="Enter admin PIN" />
+      <button id="admin-login-btn" type="button">Open Dashboard</button>
+      <p id="admin-login-error" class="feedback error"></p>
+      <a class="admin-link" href="index.html">Back to hunt</a>
+    </section>
+
+    <section id="admin-dashboard" class="hidden">
+      <div class="admin-toolbar">
+        <h1>Game Admin</h1>
+        <div class="admin-actions">
+          <button id="refresh-admin-btn" type="button">Refresh</button>
+          <button id="sync-data-btn" type="button">Sync Hunt Data</button>
+          <button id="reset-all-btn" class="danger-btn" type="button">Reset Game</button>
+        </div>
+      </div>
+
+      <div class="admin-grid">
+        <section class="admin-panel">
+          <h2>Team Progress</h2>
+          <table class="team-table">
+            <thead>
+              <tr>
+                <th>Team</th>
+                <th>Passcode</th>
+                <th>Progress</th>
+                <th>Finished</th>
+              </tr>
+            </thead>
+            <tbody id="team-progress-body"></tbody>
+          </table>
+        </section>
+
+        <aside class="admin-panel">
+          <h2>Leaderboard</h2>
+          <ol id="leaderboard" class="leaderboard"></ol>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="admin.js?v=20261216"></script>
+</body>
+</html>
