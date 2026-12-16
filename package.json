@@ -4,5 +4,8 @@
   "scripts": {
     "dev": "npx netlify dev",
     "check": "node --check netlify/functions/api.js"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

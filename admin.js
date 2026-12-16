@@ -112,8 +112,20 @@ async function fetchSharedAdminStatus() {
   const response = await fetch("/.netlify/functions/api/admin/status", {
     headers: { "x-admin-pin": ADMIN_PIN }
   });
-  if (!response.ok) throw new Error("Could not load shared admin status.");
-  return response.json();
+  const text = await response.text();
+
+  if (!response.ok) {
+    let errorMessage = "Could not load shared admin status.";
+    try { errorMessage = JSON.parse(text).error || errorMessage; } catch {}
+    throw new Error(errorMessage);
+  }
+
+  if (!text) throw new Error("Shared admin status returned an empty response.");
+  try {
+    return JSON.parse(text);
+  } catch {
+    throw new Error("Shared admin status returned invalid JSON.");
+  }
 }
 
 function openDashboard() {
@@ -165,8 +177,20 @@ document.getElementById("sync-data-btn").addEventListener("click", async () => {
       method: "POST",
       headers: { "x-admin-pin": ADMIN_PIN, "Content-Type": "application/json" }
     });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || "Could not sync hunt data.");
+    const responseText = await response.text();
+    let result = {};
+
+    if (responseText) {
+      try {
+        result = JSON.parse(responseText);
+      } catch {
+        throw new Error(`Server returned invalid JSON: ${responseText.slice(0, 200)}`);
+      }
+    }
+
+    if (!response.ok) throw new Error(result.error || `Sync failed with HTTP ${response.status}.`);
+    if (!result.bootstrapped) throw new Error("Sync completed without bootstrap confirmation.");
+
     alert(`Synced ${result.teamCount} teams and ${result.clueCount} clues.`);
     openDashboard();
   } catch (error) {

@@ -105,8 +105,18 @@ async function apiRequest(action, options = {}) {
     ...options,
     headers: { "Content-Type": "application/json", ...options.headers }
   });
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.error || "API request failed.");
+  const text = await response.text();
+  let data = {};
+
+  if (text) {
+    try {
+      data = JSON.parse(text);
+    } catch {
+      throw new Error(`API returned invalid JSON: ${text.slice(0, 200)}`);
+    }
+  }
+
+  if (!response.ok) throw new Error(data.error || `API request failed with HTTP ${response.status}.`);
   return data;
 }
 
