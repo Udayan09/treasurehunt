@@ -129,7 +129,7 @@
     },
     final: {
       title: "Final Clue",
-      body: "",
+      body: "💡✨🧵📎💌",
       location: "Gratitude wall",
       floor: 6,
       devCode: "Elf",
