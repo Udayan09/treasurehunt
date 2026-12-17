@@ -1,6 +1,6 @@
 const STORAGE_KEY = "treasure_hunt_state_v2";
 const API_BASE = "/api";
-const ADMIN_PIN = "7890";
+let adminPin = "";
 const TEAM_NAMES = [
   "Santa Will Get Back to You", "The Royndeers", "Project(ed) Winners", "Team Sampath", "Elf-Employed",
   "Provident Friends", "Jolly Good Fellows", "PLAD Royale", "Land Mafia", "Merry JyoMas",
@@ -111,7 +111,7 @@ function renderAdmin() {
 
 async function fetchSharedAdminStatus() {
   const response = await fetch(`${API_BASE}/admin/status`, {
-    headers: { "x-admin-pin": ADMIN_PIN }
+    headers: { "x-admin-pin": adminPin }
   });
   const text = await response.text();
 
@@ -153,12 +153,17 @@ function openDashboard() {
   }).catch(() => renderAdmin());
 }
 
-document.getElementById("admin-login-btn").addEventListener("click", () => {
-  if (pinInput.value === ADMIN_PIN) {
-    document.getElementById("admin-login-error").textContent = "";
+document.getElementById("admin-login-btn").addEventListener("click", async () => {
+  adminPin = pinInput.value.trim();
+  document.getElementById("admin-login-error").textContent = "";
+
+  try {
+    await fetchSharedAdminStatus();
+    pinInput.value = "";
     openDashboard();
-  } else {
-    document.getElementById("admin-login-error").textContent = "Incorrect admin PIN.";
+  } catch (error) {
+    document.getElementById("admin-login-error").textContent =
+      error.message === "Unauthorized admin request." ? "Incorrect admin PIN." : error.message;
   }
 });
 
@@ -176,7 +181,7 @@ document.getElementById("sync-data-btn").addEventListener("click", async () => {
   try {
     const response = await fetch("/.netlify/functions/bootstrap", {
       method: "POST",
-      headers: { "x-admin-pin": ADMIN_PIN, "Content-Type": "application/json" }
+      headers: { "x-admin-pin": adminPin, "Content-Type": "application/json" }
     });
     const responseText = await response.text();
     let result = {};
@@ -205,7 +210,7 @@ document.getElementById("reset-all-btn").addEventListener("click", async () => {
   try {
     await fetch(`${API_BASE}/admin/reset`, {
       method: "POST",
-      headers: { "x-admin-pin": ADMIN_PIN, "Content-Type": "application/json" }
+      headers: { "x-admin-pin": adminPin, "Content-Type": "application/json" }
     }).then(response => {
       if (!response.ok) throw new Error("Could not reset shared progress.");
     });
