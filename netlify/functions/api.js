@@ -1,4 +1,5 @@
 const crypto = require("node:crypto");
+const { CLUES, createTeams } = require("../../hunt-data");
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -193,24 +194,15 @@ exports.handler = async event => {
     }
 
     if (event.httpMethod === "POST" && route === "admin/bootstrap") {
-      const teamNames = [
-        "Santa Will Get Back to You", "The Royndeers", "Project(ed) Winners", "Team Sampath", "Elf-Employed",
-        "Provident Friends", "Jolly Good Fellows", "PLAD Royale", "Land Mafia", "Merry JyoMas",
-        "Gratuity Grinches", "Deemed To Be", "Data Protection Claus", "The Wolves of Snow Street", "Frost & Furious",
-        "Jingle Bell Rockers", "Sleigh what?!", "Shishimaru", "Merry Crisis Management"
-      ];
-
-      const clueRows = [
-        ["easy1","Easy Clue 1","Flying Sleigh","Reindeer","easy",true], ["easy2","Easy Clue 2","Kombucha machine","Snowman","easy",true],
-        ["easy3","Easy Clue 3","Coffee Machine","Gingerbread","easy",true], ["easy4","Easy Clue 4","TT Table","Candy cane","easy",true],
-        ["easy5","Easy Clue 5","Foosball","Stocking","easy",false], ["easy6","Easy Clue 6","B1","Bell","easy",false],
-        ["easy7","Easy Clue 7","Printer/Shredder","Holly","easy",false], ["easy8","Easy Clue 8","Reindeer without jesus","Tinsel","easy",false],
-        ["easy9","Easy Clue 9","Collection boxes","Chimney","easy",false], ["easy10","Easy Clue 10","Multipurpose room","Nutcracker","easy",false],
-        ["hard1","Hard Clue 1","Inflatable tree - 7th floor","Present","hard",false], ["hard2","Hard Clue 2","Vehicle entry security booth","Ornament","hard",false],
-        ["hard3","Hard Clue 3","Fire extinguisher","Sleigh","hard",true], ["hard4","Hard Clue 4","Sutta balcony","Mitten","hard",false],
-        ["hard5","Hard Clue 5","Huge Poster - Santa's workshop","Angel","hard",false],
-        ["final","The Final Challenge","Gratitude wall","Elf","hard-final",true]
-      ].map(([id,title,location,dev_code,difficulty,stuck]) => ({ id, title, body: "", location, dev_code, code_hash: null, difficulty, stuck }));
+      const clueRows = Object.entries(CLUES).map(([id, clue]) => ({
+        id,
+        title: clue.title,
+        body: clue.body,
+        location: clue.location,
+        floor: clue.floor,
+        dev_code: clue.devCode,
+        code_hash: clue.codeHash || null
+      }));
 
       for (const clue of clueRows) {
         await supabase("clues", {
@@ -220,55 +212,25 @@ exports.handler = async event => {
         });
       }
 
-      const easyIds = clueRows.filter(clue => clue.difficulty === "easy").map(clue => clue.id);
-      const hardIds = clueRows.filter(clue => clue.difficulty === "hard").map(clue => clue.id);
-      const usedSets = new Set();
-
-      function shuffle(values, rand) {
-        const copy = [...values];
-        for (let i = copy.length - 1; i > 0; i--) {
-          const j = Math.floor(rand() * (i + 1));
-          [copy[i], copy[j]] = [copy[j], copy[i]];
-        }
-        return copy;
-      }
-
-      function mulberry32(seed) {
-        return () => {
-          let t = (seed += 0x6d2b79f5);
-          t = Math.imul(t ^ (t >>> 15), t | 1);
-          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-        };
-      }
-
-      let teamCount = 0;
-      for (let index = 0; index < teamNames.length; index++) {
-        let route;
-        for (let attempt = 0; attempt < 1000; attempt++) {
-          const rand = mulberry32((index + 1) * 9973 + attempt * 7919);
-          const clueIds = [...shuffle(easyIds, rand).slice(0, 4), ...shuffle(hardIds, rand).slice(0, 2)];
-          const setKey = [...clueIds].sort().join("|");
-          if (!usedSets.has(setKey)) {
-            usedSets.add(setKey);
-            route = [...shuffle(clueIds, rand), "final"];
-            break;
-          }
-        }
-        if (!route) throw new Error("No unique route remained.");
-
-        const id = `team-${String(index + 1).padStart(2, "0")}`;
-        const pin = String(1000 + (index + 1) * 37);
+      const teams = Object.values(createTeams());
+      for (const team of teams) {
         await supabase("teams", {
           method: "POST",
           headers: { Prefer: "resolution=merge-duplicates,return=representation" },
-          body: JSON.stringify({ id, name: teamNames[index], pin, route, max_step: 0, solved_times: {}, finished_at: null })
+          body: JSON.stringify({
+            id: team.id,
+            name: team.name,
+            pin: team.pin,
+            route: team.route,
+            max_step: 0,
+            solved_times: {},
+            finished_at: null
+          })
         });
-        teamCount++;
       }
 
       await supabase("leaderboard?team_id=not.is.null", { method: "DELETE" });
-      return json(200, { bootstrapped: true, teamCount, clueCount: clueRows.length });
+      return json(200, { bootstrapped: true, teamCount: teams.length, clueCount: clueRows.length });
     }
 
     if (event.httpMethod === "POST" && route === "admin/sync") {
