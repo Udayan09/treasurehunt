@@ -1,12 +1,7 @@
 const STORAGE_KEY = "treasure_hunt_state_v2";
 const API_BASE = "/api";
 let adminPin = "";
-const TEAM_NAMES = [
-  "Santa Will Get Back to You", "The Royndeers", "Project(ed) Winners", "Team Sampath", "Elf-Employed",
-  "Provident Friends", "Jolly Good Fellows", "PLAD Royale", "Land Mafia", "Merry JyoMas",
-  "Gratuity Grinches", "Deemed To Be", "Data Protection Claus", "The Wolves of Snow Street", "Frost & Furious",
-  "Jingle Bell Rockers", "Sleigh what?!", "Shishimaru", "Merry Crisis Management"
-];
+const { TEAM_NAMES } = window.TREASURE_HUNT_DATA;
 
 const loginSection = document.getElementById("admin-login");
 const dashboardSection = document.getElementById("admin-dashboard");
@@ -176,7 +171,7 @@ document.getElementById("refresh-admin-btn").addEventListener("click", () => {
 });
 
 document.getElementById("sync-data-btn").addEventListener("click", async () => {
-  if (!confirm("Sync teams and clue data to Supabase?")) return;
+  if (!confirm("Sync the updated clue routes? This resets all team progress and clears the leaderboard.")) return;
 
   try {
     const response = await fetch("/.netlify/functions/bootstrap", {
