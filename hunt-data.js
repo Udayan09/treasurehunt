@@ -9,10 +9,10 @@
   const CLUES = {
     sleigh: {
       title: "Clue",
-      body: `Where travellers pause before they roam, their wheels await a journey home. Just beyond the place that welcomes all, find where luggage rests behind the hall`,
+      body: `Where travellers pause before they roam,\nTheir wheels await a journey home.\nJust beyond the place that welcomes all,\nFind where luggage rests behind the hall`,
       location: "Admin",
       floor: 6,
-      devCode: "Reindeer",
+      devCode: "Santa",
       codeHash: ""
     },
     kombucha: {
@@ -73,7 +73,7 @@
     },
     printer: {
       title: "Clue",
-      body: `Where interns learn and teams convene, and conferences bring a different scene. From training days to pages in print, find the machine that leaves its ink imprint.`,
+      body: `Where interns learn and teams convene,\nAnd conferences bring a different scene.\nFrom training days to pages in print,\nFind the machine that leaves its ink imprint.`,
       location: "Printer/Shredder",
       floor: 6,
       devCode: "Holly",
