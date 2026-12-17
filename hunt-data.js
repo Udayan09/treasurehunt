@@ -9,8 +9,8 @@
   const CLUES = {
     sleigh: {
       title: "Clue",
-      body: `The North Pole has bent the rules,\nDefying gravity, baffling fools.\nA Christmas wonder, suspended in air,\nFind the festive mystery waiting there.`,
-      location: "Flying Sleigh",
+      body: `Where travellers pause before they roam, their wheels await a journey home. Just beyond the place that welcomes all, find where luggage rests behind the hall`,
+      location: "Admin",
       floor: 6,
       devCode: "Reindeer",
       codeHash: ""
@@ -73,7 +73,7 @@
     },
     printer: {
       title: "Clue",
-      body: `Where the bills are raised and systems run,\nAnd admin keeps things ticking along.\nWhen words and numbers need a twin,\nFind the machine that puts them on paper thin.`,
+      body: `Where interns learn and teams convene, and conferences bring a different scene. From training days to pages in print, find the machine that leaves its ink imprint.`,
       location: "Printer/Shredder",
       floor: 6,
       devCode: "Holly",
