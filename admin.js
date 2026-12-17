@@ -130,14 +130,12 @@ function openDashboard() {
   fetchSharedAdminStatus().then(shared => {
     if (shared.teams?.length) {
       const state = readState();
-      shared.teams.forEach(team => {
-        state.teams[team.id] = {
+      state.teams = Object.fromEntries(shared.teams.map(team => [team.id, {
           maxStep: team.max_step,
           solvedTimes: team.solved_times || {},
           finishedAt: team.finished_at,
           finishedAtISO: team.finished_at
-        };
-      });
+        }]));
       state.teamNames = shared.teams.reduce((names, team) => {
         names[team.id] = team.name;
         return names;
@@ -171,7 +169,7 @@ document.getElementById("refresh-admin-btn").addEventListener("click", () => {
 });
 
 document.getElementById("sync-data-btn").addEventListener("click", async () => {
-  if (!confirm("Sync the updated clue routes? This resets all team progress and clears the leaderboard.")) return;
+  if (!confirm("Sync the clue data and routes? Valid team progress and leaderboard results will be preserved. Teams with obsolete routes may be reset.")) return;
 
   try {
     const response = await fetch("/.netlify/functions/bootstrap", {
@@ -192,7 +190,10 @@ document.getElementById("sync-data-btn").addEventListener("click", async () => {
     if (!response.ok) throw new Error(result.error || `Sync failed with HTTP ${response.status}.`);
     if (!result.bootstrapped) throw new Error("Sync completed without bootstrap confirmation.");
 
-    alert(`Synced ${result.teamCount} teams and ${result.clueCount} clues.`);
+    const resetMessage = result.resetTeamCount
+      ? ` ${result.resetTeamCount} team(s) with obsolete routes were reset.`
+      : " Existing progress was preserved.";
+    alert(`Synced ${result.teamCount} teams and ${result.clueCount} clues.${resetMessage}`);
     openDashboard();
   } catch (error) {
     alert(error.message);
