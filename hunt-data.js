@@ -8,7 +8,7 @@
 })(globalThis, function () {
   const CLUES = {
     sleigh: {
-      title: "Flying Sleigh",
+      title: "Clue",
       body: `The North Pole has bent the rules,\nDefying gravity, baffling fools.\nA Christmas wonder, suspended in air,\nFind the festive mystery waiting there.`,
       location: "Flying Sleigh",
       floor: 6,
@@ -16,7 +16,7 @@
       codeHash: ""
     },
     kombucha: {
-      title: "Kombucha Machine",
+      title: "Clue",
       body: `I have no cork, yet bubbles rise,\nA little fizz in a healthier disguise.\nWhere sugar meets a cultured brew,\nYour next Christmas secret waits for you.`,
       location: "Kombucha machine",
       floor: 6,
@@ -24,7 +24,7 @@
       codeHash: ""
     },
     coffee: {
-      title: "Coffee Machine",
+      title: "Clue",
       body: `Somewhere, a royal one stands apart,\nWith a little more flair and a fancier heart.\nIts sisters may brew, but not quite the same,\nFind the one that deserves the crown and fame.`,
       location: "Coffee Machine",
       floor: 6,
@@ -32,7 +32,7 @@
       codeHash: ""
     },
     inflatableTree: {
-      title: "Inflatable Tree",
+      title: "Clue",
       body: `Not carved in wood, nor built to last,\nA little breath gives shape so fast.\nWhere seven squares find their root,\nA festive figure awaits pursuit.`,
       location: "Inflatable tree - 7th floor",
       floor: 7,
@@ -40,7 +40,7 @@
       codeHash: ""
     },
     tableTennis: {
-      title: "TT Table",
+      title: "Clue",
       body: `Two sides await beneath winter cheer,\nA little white traveller flies far and near.\nNo sleigh, no reindeer, just skill and play,\nFind where the elves might rally away.`,
       location: "TT Table",
       floor: 6,
@@ -48,7 +48,7 @@
       codeHash: ""
     },
     foosball: {
-      title: "Foosball",
+      title: "Clue",
       body: `No players tire, no whistles blow,\nYet every match brings highs and lows.\nA twist of fate, a spinning crew,\nWhere goals are scored by hands, not shoes.`,
       location: "Foosball",
       floor: 7,
@@ -56,7 +56,7 @@
       codeHash: ""
     },
     b1: {
-      title: "B1",
+      title: "Clue",
       body: `Where hunger meets its long-awaited fate,\nAnd little surprises congregate.\nNeither a kitchen nor a dining hall,\nFind the place that welcomes them all.`,
       location: "B1",
       floor: -1,
@@ -64,7 +64,7 @@
       codeHash: ""
     },
     vehicleEntrance: {
-      title: "Vehicle Entry Security Booth",
+      title: "Clue",
       body: `A silent eye decides who may pass,\nNo keys are needed, no foot on the gas.\nBeside the watchman who guards the way,\nFind where four wheels are granted their say.`,
       location: "Vehicle entry security booth",
       floor: 0,
@@ -72,7 +72,7 @@
       codeHash: ""
     },
     printer: {
-      title: "Printer/Shredder",
+      title: "Clue",
       body: `Where the bills are raised and systems run,\nAnd admin keeps things ticking along.\nWhen words and numbers need a twin,\nFind the machine that puts them on paper thin.`,
       location: "Printer/Shredder",
       floor: 6,
@@ -80,7 +80,7 @@
       codeHash: ""
     },
     extinguisher: {
-      title: "Fire Extinguisher",
+      title: "Clue",
       body: `I wait where footsteps rise and fall,\nA silent guard against danger's call.\nThough flames may dance, I bring their end,\nLook where one floor meets the next, my friend.`,
       location: "Fire extinguisher",
       floor: 7,
@@ -88,7 +88,7 @@
       codeHash: ""
     },
     reindeer: {
-      title: "Reindeer Without Jesus",
+      title: "Clue",
       body: `Where “Deck the Halls” first found its cheer,\nThe earliest champions make their home here.\nA lone traveller with antlers stands,\nGuarding the welcome to these festive lands.`,
       location: "Reindeer without jesus",
       floor: 7,
@@ -96,7 +96,7 @@
       codeHash: ""
     },
     vending: {
-      title: "Vending Machine",
+      title: "Clue",
       body: `Where every little meeting space has a number to its name,\nA different kind of gathering plays a different game.\nWhen hunger strikes and snacks are due,\nA little machine has a treat for you.`,
       location: "Vending machine",
       floor: 6,
@@ -104,7 +104,7 @@
       codeHash: ""
     },
     balcony: {
-      title: "7th Balcony",
+      title: "Clue",
       body: `Where deadlines chase and screens grow dim,\nSome seek a pause on a whim.\nWhere property deals take their stride,\nA breath of fresh air waits just outside. 🎄`,
       location: "7th balcony",
       floor: 7,
@@ -112,7 +112,7 @@
       codeHash: ""
     },
     janitorRoom: {
-      title: "Janitor Room",
+      title: "Clue",
       body: `Where things are cleaned but rarely seen,\nA little room keeps the workplace pristine.\nSeek the floor where TMT holds its ground,\nAnd find the hidden clue where brooms abound.`,
       location: "Janitor room",
       floor: 6,
@@ -120,7 +120,7 @@
       codeHash: ""
     },
     santaPoster: {
-      title: "Santa's Workshop Poster",
+      title: "Clue",
       body: `Santa's busy getting ready for the night,\nHis plans are displayed for all in sight.\nFind the place where his workshop is shown,\nAnd your next little secret is waiting to be known.`,
       location: "Huge Poster - Santa's workshop",
       floor: 7,
@@ -128,7 +128,7 @@
       codeHash: ""
     },
     final: {
-      title: "The Final Challenge",
+      title: "Final Clue",
       body: "",
       location: "Gratitude wall",
       floor: 6,
