@@ -213,24 +213,54 @@ exports.handler = async event => {
       }
 
       const teams = Object.values(createTeams());
+      const currentClueIds = new Set(Object.keys(CLUES));
+      const existingRows = await supabase("teams?select=id,route,max_step,solved_times,finished_at");
+      const existingById = new Map(existingRows.map(team => [team.id, team]));
+      let resetTeamCount = 0;
+
+      function routeIsCompatible(route) {
+        if (!Array.isArray(route) || route.length !== 7 || route[6] !== "final") return false;
+        if (!route.every(id => currentClueIds.has(id)) || new Set(route).size !== 7) return false;
+        if (CLUES[route[5]]?.floor !== 6) return false;
+        if (!route.slice(0, 5).some(id => CLUES[id]?.floor === 7)) return false;
+        return route.slice(0, 5).filter(id => id === "b1" || id === "vehicleEntrance").length === 1;
+      }
+
       for (const team of teams) {
+        const existing = existingById.get(team.id);
+        const preserveExistingProgress = existing && routeIsCompatible(existing.route);
+        const route = preserveExistingProgress ? existing.route : team.route;
+        const teamRecord = {
+          id: team.id,
+          name: team.name,
+          pin: team.pin,
+          route,
+          updated_at: new Date().toISOString()
+        };
+
+        if (!preserveExistingProgress) {
+          teamRecord.max_step = 0;
+          teamRecord.solved_times = {};
+          teamRecord.finished_at = null;
+          if (existing) {
+            resetTeamCount++;
+            await supabase(`leaderboard?team_id=eq.${encodeURIComponent(team.id)}`, { method: "DELETE" });
+          }
+        }
+
         await supabase("teams", {
           method: "POST",
           headers: { Prefer: "resolution=merge-duplicates,return=representation" },
-          body: JSON.stringify({
-            id: team.id,
-            name: team.name,
-            pin: team.pin,
-            route: team.route,
-            max_step: 0,
-            solved_times: {},
-            finished_at: null
-          })
+          body: JSON.stringify(teamRecord)
         });
       }
 
-      await supabase("leaderboard?team_id=not.is.null", { method: "DELETE" });
-      return json(200, { bootstrapped: true, teamCount: teams.length, clueCount: clueRows.length });
+      return json(200, {
+        bootstrapped: true,
+        teamCount: teams.length,
+        clueCount: clueRows.length,
+        resetTeamCount
+      });
     }
 
     if (event.httpMethod === "POST" && route === "admin/sync") {
